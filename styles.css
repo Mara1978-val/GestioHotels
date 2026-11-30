@@ -1,0 +1,443 @@
+:root {
+    --fons: #f6f3ec;
+    --panell: #ffffff;
+    --principal: #1e3a5f;
+    --principal-clar: #2f5680;
+    --dorat: #c8a45c;
+    --text: #26303a;
+    --text-clar: #6b7783;
+    --borda: #e4ded2;
+    --ok: #1e7d4f;
+    --err: #b3382f;
+    --ombra: 0 6px 24px rgba(30, 58, 95, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--fons);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+code {
+    background: rgba(30, 58, 95, 0.08);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+/* ---------- Capcalera ---------- */
+.capcalera {
+    background: linear-gradient(135deg, var(--principal) 0%, var(--principal-clar) 100%);
+    color: #fff;
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+    border-bottom: 4px solid var(--dorat);
+}
+
+.capcalera h1 {
+    margin: 0 0 0.4rem;
+    font-size: 1.9rem;
+    letter-spacing: 0.5px;
+}
+
+.capcalera p {
+    margin: 0;
+    opacity: 0.85;
+}
+
+.capcalera code {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+/* ---------- Contenidor ---------- */
+main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.6rem 1.2rem 3rem;
+}
+
+/* ---------- Targetes de disponibilitat ---------- */
+.targetes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+}
+
+.targeta {
+    background: var(--panell);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    box-shadow: var(--ombra);
+    border-top: 4px solid var(--dorat);
+}
+
+.targeta h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    color: var(--principal);
+}
+
+.targeta .xifres {
+    display: flex;
+    gap: 1.4rem;
+}
+
+.targeta .dada {
+    display: flex;
+    flex-direction: column;
+}
+
+.targeta .dada b {
+    font-size: 1.5rem;
+    color: var(--principal);
+}
+
+.targeta .dada span {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-clar);
+}
+
+.targeta .preu {
+    margin-top: 0.6rem;
+    font-size: 0.88rem;
+    color: var(--text-clar);
+}
+
+.targeta.esgotat {
+    border-top-color: var(--err);
+    opacity: 0.75;
+}
+
+/* ---------- Panells ---------- */
+.graella {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+}
+
+.panell {
+    background: var(--panell);
+    border-radius: 12px;
+    padding: 1.4rem;
+    box-shadow: var(--ombra);
+    margin-bottom: 1.2rem;
+}
+
+.graella .panell {
+    margin-bottom: 0;
+}
+
+.panell h2 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    color: var(--principal);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.panell h2.separador {
+    margin-top: 1.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px dashed var(--borda);
+}
+
+.num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--principal);
+    color: #fff;
+    font-size: 0.82rem;
+    flex: none;
+}
+
+/* ---------- Formularis ---------- */
+fieldset {
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    margin: 0 0 1rem;
+    padding: 0.8rem 0.9rem 0.9rem;
+}
+
+legend {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-clar);
+    padding: 0 0.4rem;
+}
+
+.opcions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.opcio {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    font-size: 0.94rem;
+}
+
+.opcio:hover {
+    border-color: var(--principal-clar);
+    background: #f8fafc;
+}
+
+.opcio input {
+    accent-color: var(--principal);
+    cursor: pointer;
+}
+
+.opcio .detall {
+    margin-left: auto;
+    font-size: 0.84rem;
+    color: var(--text-clar);
+}
+
+.opcio.desactivada {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.opcio.desactivada:hover {
+    border-color: var(--borda);
+    background: transparent;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f2f6fb;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.total strong {
+    font-size: 1.3rem;
+    color: var(--principal);
+}
+
+/* ---------- Botons ---------- */
+.boto {
+    background: #fff;
+    border: 1px solid var(--principal);
+    color: var(--principal);
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+}
+
+.boto:hover {
+    background: #eef3f9;
+}
+
+.boto:active {
+    transform: translateY(1px);
+}
+
+.boto.primari {
+    background: var(--principal);
+    color: #fff;
+    width: 100%;
+    padding: 0.7rem;
+    font-size: 1rem;
+}
+
+.boto.primari:hover {
+    background: var(--principal-clar);
+}
+
+.boto.petit {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.8rem;
+    border-color: var(--err);
+    color: var(--err);
+}
+
+.boto.petit:hover {
+    background: #fdf0ef;
+}
+
+.filtres {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.boto.filtre {
+    border-color: var(--borda);
+    color: var(--text-clar);
+    font-weight: 500;
+}
+
+.boto.filtre.activa {
+    background: var(--principal);
+    border-color: var(--principal);
+    color: #fff;
+}
+
+/* ---------- Formularis en fila ---------- */
+.fila {
+    display: flex;
+    gap: 0.6rem;
+}
+
+input[type="number"] {
+    flex: 1;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-size: 0.94rem;
+    font-family: inherit;
+    min-width: 0;
+}
+
+input[type="number"]:focus {
+    outline: 2px solid var(--principal-clar);
+    outline-offset: 1px;
+}
+
+/* ---------- Resultats ---------- */
+.resultat {
+    margin-top: 0.9rem;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    border-left: 4px solid;
+}
+
+.resultat.ok {
+    background: #edf7f1;
+    border-color: var(--ok);
+    color: var(--ok);
+}
+
+.resultat.error {
+    background: #fdf0ef;
+    border-color: var(--err);
+    color: var(--err);
+}
+
+.resultat ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.2rem;
+}
+
+.resultat .codi {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--principal);
+}
+
+/* ---------- Taula de reserves ---------- */
+.capcalera-taula {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.capcalera-taula h2 {
+    margin: 0;
+}
+
+.contingut-taula {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--borda);
+}
+
+th {
+    background: #f2f6fb;
+    color: var(--principal);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tbody tr:hover {
+    background: #faf9f5;
+}
+
+td .etiqueta-codi {
+    font-weight: 700;
+    color: var(--principal);
+}
+
+.etiqueta-tipus {
+    display: inline-block;
+    background: #f2f6fb;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    padding: 0.1rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+.buida {
+    text-align: center;
+    color: var(--text-clar);
+    padding: 1.4rem 0 0.6rem;
+    margin: 0;
+    font-style: italic;
+}
+
+/* ---------- Peu ---------- */
+footer {
+    text-align: center;
+    padding: 1.4rem;
+    color: var(--text-clar);
+    font-size: 0.84rem;
+    border-top: 1px solid var(--borda);
+}
+
+@media (max-width: 560px) {
+    .capcalera h1 {
+        font-size: 1.4rem;
+    }
+
+    .fila {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestió de Reserves d'Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="capcalera">
+        <h1>🏨 Gestió de Reserves d'Hotel</h1>
+        <p>Versió web interactiva del programa <code>GestioReservesHotel.java</code></p>
+    </header>
+
+    <main>
+        <!-- Disponibilitat (opció 3 del menú) -->
+        <section class="targetes" id="targetesDisponibilitat" aria-label="Disponibilitat d'habitacions"></section>
+
+        <div class="graella">
+            <!-- Opció 1: Reservar -->
+            <section class="panell">
+                <h2><span class="num">1</span> Reservar una habitació</h2>
+                <form id="formReserva">
+                    <fieldset>
+                        <legend>Tipus d'habitació</legend>
+                        <div class="opcions" id="tipusHabitacio"></div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Serveis addicionals</legend>
+                        <div class="opcions" id="serveis"></div>
+                    </fieldset>
+
+                    <div class="total">
+                        <span>Total amb IVA (21%):</span>
+                        <strong id="preuTotal">0,00 €</strong>
+                    </div>
+
+                    <button type="submit" class="boto primari">Reservar</button>
+                </form>
+                <div id="missatgeReserva" class="resultat" hidden></div>
+            </section>
+
+            <!-- Opcions 2 i 4: Alliberar i consultar per codi -->
+            <section class="panell">
+                <h2><span class="num">2</span> Alliberar una habitació</h2>
+                <form id="formAlliberar" class="fila">
+                    <input type="number" id="codiAlliberar" placeholder="Codi de reserva (100-999)" min="100" max="999" required>
+                    <button type="submit" class="boto">Alliberar</button>
+                </form>
+                <div id="missatgeAlliberar" class="resultat" hidden></div>
+
+                <h2 class="separador"><span class="num">4</span> Consultar dades d'una reserva</h2>
+                <form id="formConsulta" class="fila">
+                    <input type="number" id="codiConsulta" placeholder="Codi de reserva (100-999)" min="100" max="999" required>
+                    <button type="submit" class="boto">Consultar</button>
+                </form>
+                <div id="resultatConsulta" class="resultat" hidden></div>
+            </section>
+        </div>
+
+        <!-- Opció 5: Consultar reserves per tipus -->
+        <section class="panell">
+            <div class="capcalera-taula">
+                <h2><span class="num">5</span> Consultar reserves per tipus</h2>
+                <div class="filtres" id="filtresTipus">
+                    <button type="button" class="boto filtre activa" data-tipus="Totes">Totes</button>
+                    <button type="button" class="boto filtre" data-tipus="Estàndard">Estàndard</button>
+                    <button type="button" class="boto filtre" data-tipus="Suite">Suite</button>
+                    <button type="button" class="boto filtre" data-tipus="Deluxe">Deluxe</button>
+                </div>
+            </div>
+
+            <div class="contingut-taula">
+                <table id="taulaReserves">
+                    <thead>
+                        <tr>
+                            <th>Codi</th>
+                            <th>Tipus</th>
+                            <th>Preu total</th>
+                            <th>Serveis</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <p id="buida" class="buida" hidden>No hi ha reserves {filtre}.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>GestioHotels · Exercici de programació en Java · Versió web publicada amb GitHub Pages</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
